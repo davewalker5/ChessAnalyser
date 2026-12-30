@@ -8,6 +8,6 @@ Declare module-level variables used by the chess analysis model. The following m
 +----------+-----------------------------------------------------------------------------+
 """
 
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
