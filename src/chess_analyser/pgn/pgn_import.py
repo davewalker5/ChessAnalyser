@@ -114,9 +114,13 @@ def import_pgn(options):
     if not pgn_file.is_file():
         raise FileNotFoundError(f"PGN file '{options[OPT_PGN]}' does not exist")
 
-    # Load the PGN file
-    with open(options[OPT_PGN], "r") as pgn:
-        game = chess.pgn.read_game(pgn)
+    # Prefer the editor's UTF-8 format, but still accept older files in the local encoding
+    try:
+        with open(options[OPT_PGN], "r", encoding="utf-8-sig") as pgn:
+            game = chess.pgn.read_game(pgn)
+    except UnicodeDecodeError:
+        with open(options[OPT_PGN], "r", encoding="locale") as pgn:
+            game = chess.pgn.read_game(pgn)
 
     #  Extract the standard headers
     if options[OPT_VERBOSE]:

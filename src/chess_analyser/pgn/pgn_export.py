@@ -65,7 +65,7 @@ def export_pgn(options):
     if options[OPT_VERBOSE]:
         print("Writing PGN file ...")
 
-    with open(options[OPT_PGN], "w") as file:
+    with open(options[OPT_PGN], "w", encoding="utf-8") as file:
         # Write the headers
         for header in headers:
             file.write(f"[{header[0]} \"{header[1]}\"]\n")
